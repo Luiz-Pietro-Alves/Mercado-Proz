@@ -1,37 +1,181 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta http-equiv="X-UA-Compatible" content="IE=7">
+
+    <title>Mercado Proz</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="index.css">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <title>Mercado Proz</title>
 </head>
+
 <body>
-    <nav class="navbar navbar-expand-sm site-navbar">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">Mercado Proz</a>
-            <div class="navbar-nav ms-auto">
-                <a class="nav-link active" aria-current="page" href="index.html">Catálogo</a>
-                <a class="nav-link" href="admin.html">Administrar produtos</a>
-            </div>
+
+    <header class="position-relative d-flex justify-content-center align-items-center">
+
+        <h1 id="titulo" class="text-center m-0">
+            <i class="fi fi-sr-shopping-cart"></i> Mercado Proz
+        </h1>
+
+        <div class="header-actions position-absolute end-0 top-50 translate-middle-y me-10 d-flex gap-2">
+
+            <a class="btn btn-light" id="btn-historico">
+                Histórico (<span id="contador-compras-menu">0</span>)
+            </a>
+
+            <a class="btn btn-light" id="btn-favoritos">
+                Favoritos (<span id="contador-favorito">0</span>)
+            </a>
+
+            <a class="btn btn-light" id="btn-carrinho">
+                Carrinho (<span id="contador-carrinho">0</span>)
+            </a>
+
         </div>
-    </nav>
 
-    <main class="container catalog-main">
-        <header class="catalog-intro">
-            <span class="badge text-bg-success mb-3">Mercado Proz</span>
-            <h1>Nosso catálogo</h1>
-            <p>Confira os produtos disponíveis e encontre o que você precisa.</p>
-        </header>
+        <a href="admin.html"
+            class="btn btn-light position-absolute start-0 ms-5"
+            id="link">
+            Área administrativa
+        </a>
 
-        <section aria-label="Produtos disponíveis">
-            <div id="lista-produtos"></div>
+    </header>
+
+    <main>
+
+        <!-- CATÁLOGO -->
+
+        <div class="p-11">
+
+            <h1>Nosso Catálogo</h1>
+
+            <div class="pb-5">
+                <label for="filtroCategoria">Filtrar por categoria</label>
+
+                <select id="filtroCategoria">
+                    <option value="Todas">Todas as Categorias</option>
+                </select>
+            </div>
+
+            <div class="pb-5">
+                <label for="Ordenar">Ordenar</label>
+
+                <select id="Ordenar">
+                    <option value="normal">Normal</option>
+                    <option value="precoMenor">Menor preço</option>
+                    <option value="precoMaior">Maior preço</option>
+                </select>
+            </div>
+
+            <div class="pb-5">
+                <label for="pesquisa">Pesquisar</label>
+
+                <input type="text" id="pesquisa"
+                    placeholder="Digite o nome do produto">
+            </div>
+
+            <div id="lista-produtos"
+                class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            </div>
+
+        </div>
+
+
+        <aside class="ps-10" id="meu-carrinho" hidden>
+
+            <h2>Meu carrinho</h2>
+
+            <button class="btn btn-success w-100 mt-3"
+                onclick="finalizarCompra()">
+                Finalizar Compra
+            </button>
+
+            <button class="btn btn-sm btn-outline-danger"
+                onclick="limparCarrinho()">
+                Remover Carrinho
+            </button>
+
+            <div id="itens-carrinho"></div>
+
+            <p>Total:
+                <strong id="total-carrinho"></strong>
+            </p>
+
+        </aside>
+
+
+        <aside class="ps-10" id="lista-favoritos-container" hidden>
+
+            <h2>Lista de Favoritos</h2>
+
+            <button class="btn btn-sm"
+                onclick="limparFavorito()">
+                Remover favorito
+            </button>
+
+            <div id="lista-favoritos"
+                class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            </div>
+
+        </aside>
+
+
+        <section id="historico-container" class="historico-container p-4" hidden>
+
+            <h2>Histórico de Compras</h2>
+
+            <p class="text-muted">
+                Aqui você encontra todas as suas compras finalizadas.
+            </p>
+
+
+            <div class="resumo-gastos">
+
+                <div class="resumo-card">
+                    <h5>Compras realizadas</h5>
+                    <h3 id="contador-compras">0</h3>
+                </div>
+
+                <div class="resumo-card">
+                    <h5>Total gasto</h5>
+                    <h3 id="total-gasto">R$ 0,00</h3>
+                </div>
+
+            </div>
+
+            <h3>Minhas compras finalizadas</h3>
+
+            <div id="lista-historico">
+
+                <p class="text-muted">
+                    Nenhuma compra realizada ainda.
+                </p>
+
+            </div>
+
+            <button class="btn btn-outline-danger mt-3"
+                onclick="limparHistorico()">
+                Limpar histórico
+            </button>
+
         </section>
+
     </main>
 
     <script src="assets/js/scriptIndex.js"></script>
+
+    <footer>
+        <p class="text-center">
+            © 2026 Mercado Proz - Todos os direitos reservados
+        </p>
+    </footer>
+
 </body>
 </html>
